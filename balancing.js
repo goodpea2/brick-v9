@@ -264,6 +264,28 @@ export const BRICK_STATS = {
         sniper: false,
         laser: false,
     },
+    canBeProtectedByShieldGen: {
+        normal: true,
+        goal: true,
+        extraBall: true,
+        explosive: true,
+        horizontalStripe: true,
+        verticalStripe: true,
+        ballCage: true,
+        equipment: true,
+        wool: true,
+        shieldGen: false,
+        FoodStorage: true,
+        WoodStorage: true,
+        Farmland: true,
+        Sawmill: true,
+        LogBrick: false,
+        BallProducer: true,
+        EmptyCage: true,
+        spike: true,
+        sniper: true,
+        laser: true,
+    },
 };
 
 export const GRID_CONSTANTS = {
@@ -345,7 +367,6 @@ export const BRICK_VISUALS = {
         ]
     }
 };
-
 
 export const XP_SETTINGS = {
     xpBaseAmount: 50, // Base for level up formula: base * L * (L+1) / 2

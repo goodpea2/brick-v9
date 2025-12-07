@@ -1,3 +1,4 @@
+
 // gameController.js - The API exposed to the rest of the application (via index.js)
 // Logic moved here: All p.resetGame, p.enterHomeBase, p.nextLevel, etc.
 
@@ -235,6 +236,10 @@ export function setupController(p, context, state) {
             ui.updateCheatButtonsVisibility();
             p.recalculateMaxResources();
             
+            // Explicitly reset shake effects
+            context.shakeAmount = 0;
+            context.shakeDuration = 0;
+            
             context.gameState = 'aiming';
         };
 
@@ -372,6 +377,10 @@ export function setupController(p, context, state) {
         state.phaserCharges = 0; state.zapAuraTimer = 0; state.overflowHealCharges = 0;
         state.lastStandCharges = 0; state.orbsForLastStand = 0;
         state.overchargeParticles = []; state.comboParticles = [];
+        
+        // Reset Shake
+        context.shakeAmount = 0;
+        context.shakeDuration = 0;
 
         context.levelStats = {
             ballsUsed: 0, totalDamage: 0, maxDamageInTurn: 0, damageThisTurn: 0,

@@ -1,3 +1,4 @@
+
 // gameUtils.js - Helper functions for specific game mechanics
 // Logic moved here: XP, Chain Damage, Home Base Timers, Laser Firing, Enchanter Drops
 
@@ -262,7 +263,9 @@ export function updateShieldAuras(context) {
         const auraRadiusSq = p.pow(board.gridUnitSize * BRICK_STATS.shieldGen.auraRadiusTiles, 2);
         
         allBricksForShieldCheck.forEach(brick => {
-            if (brick !== shieldGen) {
+            // Check config for protectability (defaulting to true if undefined, but LogBrick is explicitly false)
+            // brick !== shieldGen ensures a generator instance doesn't shield itself
+            if (brick !== shieldGen && BRICK_STATS.canBeProtectedByShieldGen[brick.type]) {
                 const brickPos = brick.getPixelPos(board).add((brick.size * brick.widthInCells) / 2, (brick.size * brick.heightInCells) / 2);
                 const distSq = p.pow(shieldGenPos.x - brickPos.x, 2) + p.pow(shieldGenPos.y - brickPos.y, 2);
                 if (distSq <= auraRadiusSq) {

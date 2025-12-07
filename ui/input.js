@@ -1,6 +1,8 @@
 
 
 
+
+
 // ui/input.js - User input and event listeners
 
 import * as dom from '../dom.js';
@@ -345,7 +347,34 @@ export function initializeInput(gameController, runCode) {
         if (e.target === dom.gameOverModal) { dom.gameOverContinueButton.click(); }
         if (e.target === dom.homeBaseShopModal) { sounds.popupClose(); if(state.p5Instance) state.p5Instance.isModalOpen = false; dom.homeBaseShopModal.classList.add('hidden'); }
         if (e.target === dom.saveGameModal) { sounds.popupClose(); if(state.p5Instance) state.p5Instance.isModalOpen = false; dom.saveGameModal.classList.add('hidden'); }
+        if (e.target === dom.enchantmentModal) { sounds.popupClose(); if(state.p5Instance) state.p5Instance.isModalOpen = false; dom.enchantmentModal.classList.add('hidden'); }
     });
+    
+    // Support touch closing of modals since p5 prevents default click propagation often
+    window.addEventListener('touchstart', (e) => {
+        if (e.target.classList.contains('modal') && !e.target.classList.contains('hidden')) {
+            // Close logic duplicate for touch
+            if (e.target === dom.gameModeModal) { sounds.popupClose(); if (state.p5Instance) state.p5Instance.isModalOpen = false; dom.gameModeModal.classList.add('hidden'); }
+            if (e.target === dom.abandonRunModal) { sounds.popupClose(); if (state.p5Instance) state.p5Instance.isModalOpen = false; dom.abandonRunModal.classList.add('hidden'); }
+            if (e.target === dom.settingsModal) { sounds.popupClose(); if (state.p5Instance) state.p5Instance.isModalOpen = false; dom.settingsModal.classList.add('hidden'); }
+            if (e.target === dom.shopModal) { sounds.popupClose(); if (state.p5Instance) state.p5Instance.isModalOpen = false; dom.shopModal.classList.add('hidden'); }
+            if (e.target === dom.skillTreeModal) { sounds.popupClose(); if (state.p5Instance) state.p5Instance.isModalOpen = false; dom.skillTreeModal.classList.add('hidden'); }
+            if (e.target === dom.shopBalancingModal) { sounds.popupClose(); dom.shopBalancingModal.classList.add('hidden'); }
+            if (e.target === dom.equipmentModal) { sounds.popupClose(); if(state.p5Instance) state.p5Instance.isModalOpen = false; dom.equipmentModal.classList.add('hidden'); }
+            if (e.target === dom.exportLevelModal) { sounds.popupClose(); if (state.p5Instance) state.p5Instance.isModalOpen = false; dom.exportLevelModal.classList.add('hidden'); }
+            if (e.target === dom.importLevelModal) { sounds.popupClose(); if (state.p5Instance) state.p5Instance.isModalOpen = false; dom.importLevelModal.classList.add('hidden'); }
+            if (e.target === dom.levelUpModal) { dom.levelUpCloseButton.click(); }
+            if (e.target === dom.gameOverModal) { dom.gameOverContinueButton.click(); }
+            if (e.target === dom.homeBaseShopModal) { sounds.popupClose(); if(state.p5Instance) state.p5Instance.isModalOpen = false; dom.homeBaseShopModal.classList.add('hidden'); }
+            if (e.target === dom.saveGameModal) { sounds.popupClose(); if(state.p5Instance) state.p5Instance.isModalOpen = false; dom.saveGameModal.classList.add('hidden'); }
+            if (e.target === dom.enchantmentModal) { sounds.popupClose(); if(state.p5Instance) state.p5Instance.isModalOpen = false; dom.enchantmentModal.classList.add('hidden'); }
+        }
+        
+        // Hide ball tooltip on touch outside
+        if (!e.target.closest('.ball-select-btn')) {
+            ui.hideBallTooltip();
+        }
+    }, {passive: true});
     
     // --- New Modal Listeners ---
     dom.closeGameModeModalBtn.addEventListener('click', () => {
